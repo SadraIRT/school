@@ -1,0 +1,8 @@
+<dialog id="report-calendar" aria-labelledby="calendar-label" data-today="{{ today|date:'Y-m-d' }}">
+  <div class="cal-intro"><strong id="calendar-label">انتخاب تاریخ</strong><button type="button" class="cal-close" aria-label="بستن">×</button></div>
+  <div class="cal-nav"><button type="button" data-month="-1" aria-label="ماه قبل">❯</button><strong id="cal-month" aria-live="polite"></strong><button type="button" data-month="1" aria-label="ماه بعد">❮</button></div>
+  <div class="weekdays" aria-hidden="true"><span>ش</span><span>ی</span><span>د</span><span>س</span><span>چ</span><span>پ</span><span>ج</span></div>
+  <div class="cal-grid" role="group" aria-labelledby="cal-month"></div>
+  <div class="cal-shortcuts"><button type="button" data-quick="today">امروز</button><button type="button" data-quick="tomorrow">فردا</button><button type="button" data-quick="week">یک هفته بعد از جلسه</button><button type="button" data-quick="clear">پاک کردن</button></div>
+</dialog>
+<script src="/assets/report-calendar.js" defer></script>

@@ -1,0 +1,73 @@
+@font-face{font-family:Vazirmatn;src:url("Vazirmatn-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url("Vazirmatn-Bold.ttf") format("truetype");font-weight:700 900;font-display:swap}
+body,.brand small{font-family:Vazirmatn,Tahoma,sans-serif}
+h1{letter-spacing:normal}
+.glyph{display:inline-block;vertical-align:middle;width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+nav .glyph,.menu .glyph{width:20px;height:20px}
+.tileicon .glyph,.subject .glyph,.mark .glyph{width:23px;height:23px}
+.tiles a:after{content:none}
+.tilearrow{position:absolute;inset-inline-end:18px;top:23px;color:var(--muted)}
+.quiet,.tag,.foot,.sectionhead a,.file{display:inline-flex;align-items:center;gap:7px}
+.foot{display:flex}
+:root{--ease-out:cubic-bezier(.23,1,.32,1)}
+@media screen and (prefers-reduced-motion:no-preference){
+html[data-pointer] :is(button,.quiet,.primary,nav a,.tiles a){transition:transform 140ms var(--ease-out)}
+html[data-pointer] :is(button,.quiet,.primary,nav a):active{transform:scale(.97)}
+html[data-pointer] .tiles a:active{transform:scale(.99)}
+@media(hover:hover) and (pointer:fine){.tiles a:hover .tilearrow{transform:translateX(-3px)}.tilearrow{transition:transform 160ms var(--ease-out)}}
+html[data-arrival] :is(main,.landing){animation:page-in 190ms var(--ease-out) both}
+@keyframes page-in{from{opacity:.25;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:800px){aside{transition:transform 220ms cubic-bezier(.32,.72,0,1)}}
+}
+html:not([data-pointer]) aside{transition:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}aside{transition:none}}
+
+#side nav{position:relative;isolation:isolate}
+#side nav a{position:relative}
+.nav-glide{position:absolute;inset:0 0 auto;z-index:-1;border-radius:12px;pointer-events:none;background:#1e3938;opacity:0}
+.nav-glide.visible{opacity:1}
+#side nav:has(.nav-glide) a:hover:not(.active){background:transparent}
+@media(prefers-reduced-motion:no-preference){
+  .nav-glide{transition:transform 185ms var(--ease-out),opacity 120ms ease}
+}
+.eval-choice{padding:0;margin:12px 0 18px;border:0}
+.eval-choice legend{font-size:13px;color:#dce7e9;margin-bottom:6px}
+.segments{display:inline-flex;padding:4px;gap:4px;background:#0e1821;border:1px solid var(--line);border-radius:13px}
+.segments label,.absence-check{position:relative;cursor:pointer;margin:0}
+.segments span{display:block;border-radius:9px;min-width:5.75rem;text-align:center;padding:6px 14px;color:var(--muted)}
+.segments input,.absence-check input{position:absolute;opacity:0;width:1px;height:1px}
+.segments input:checked+span{background:#20473d;color:#a3efd0}
+.segments input:focus-visible+span,.absence-check input:focus-visible+.check-box{outline:2px solid var(--mint);outline-offset:3px}
+.absence-check{display:inline-flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--line);background:#11212a;border-radius:12px;font-size:14px}
+.absence-check:has(:checked){border-color:#427e63;background:#16342b}
+.check-box{width:22px;height:22px;border:1.5px solid #78908c;display:grid;place-items:center;border-radius:7px}
+.check-box svg{width:17px;fill:none;stroke:#88efb6;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20;stroke-dashoffset:20}
+.absence-check :checked+.check-box{background:#20523c;border-color:#6ddf9f}
+.absence-check :checked+.check-box svg{stroke-dashoffset:0}
+#id_score:disabled{opacity:.4}
+.cal-trigger,#report-calendar button{font:inherit;cursor:pointer;color:var(--ink);border:1px solid var(--line);border-radius:10px;background:#14232c}
+.cal-trigger{display:flex;align-items:center;gap:10px;padding:10px 13px;width:min(100%,23rem);text-align:start}
+.cal-trigger .glyph{color:var(--mint)}
+#report-calendar{box-sizing:border-box;color:var(--ink);width:min(355px,94vw);max-height:90dvh;overflow:auto;background:#142129;border:1px solid #38524e;border-radius:20px;padding:18px;box-shadow:0 20px 75px #0006}
+#report-calendar::backdrop{background:#040b10a8}
+.cal-intro,.cal-nav,.cal-shortcuts{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.cal-intro{padding-bottom:10px;border-bottom:1px solid var(--line)}
+#report-calendar .cal-close{font-size:22px;width:34px;line-height:30px;background:transparent}
+.cal-nav{padding:12px 0}
+.cal-nav button{width:36px;height:36px}
+.cal-grid,.weekdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}
+.weekdays{font-size:12px;color:var(--muted);margin-bottom:7px}
+#report-calendar .cal-grid button{height:36px;border-color:transparent;background:transparent;padding:0}
+#report-calendar button[aria-current=date]{border-color:#568e78}
+#report-calendar button[aria-pressed=true]{color:#0c3327;background:#91e5bf}
+#report-calendar button:disabled{opacity:.3;cursor:default}
+.cal-shortcuts{margin-top:13px;border-top:1px solid var(--line);padding-top:12px;justify-content:start;flex-wrap:wrap}
+#report-calendar .cal-shortcuts button{font-size:12px;padding:4px 9px;color:var(--mint)}
+@media(hover:hover) and (pointer:fine){#report-calendar button:not(:disabled):hover,.cal-trigger:hover{border-color:#71ad96}}
+@media(prefers-reduced-motion:no-preference){
+  .absence-check,.check-box,.segments span{transition:background-color 140ms ease,border-color 140ms ease,color 140ms ease}
+  .check-box svg{transition:stroke-dashoffset 165ms var(--ease-out)}
+  #report-calendar[open]{animation:cal-enter 150ms var(--ease-out)}
+  @keyframes cal-enter{from{opacity:0;transform:translateY(4px) scale(.985)}}
+}
+

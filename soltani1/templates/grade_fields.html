@@ -1,0 +1,9 @@
+{{ form.non_field_errors }}
+<p>{{ form.student.label_tag }}{{ form.student.errors }}{{ form.student }}</p>
+<p>{{ form.period.label_tag }}{{ form.period.errors }}{{ form.period }}</p>
+<p id="custom-eval">{{ form.title.label_tag }}{{ form.title.errors }}{{ form.title }}</p>
+<fieldset id="term-eval" class="eval-choice"><legend>عنوان ارزیابی ترم</legend>{{ form.term_title.errors }}<div class="segments">{% for radio in form.term_title %}<label>{{ radio.tag }}<span>{{ radio.choice_label }}</span></label>{% endfor %}</div></fieldset>
+<label class="absence-check">{{ form.absent }}<span class="check-box" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m4 10 4 4 8-9"/></svg></span><span>غیبت در آزمون</span></label>
+<p>{{ form.score.label_tag }}{{ form.score.errors }}{{ form.score }}</p>
+<p><label>{{ form.final }} {{ form.final.label }}</label></p>
+<script src="/assets/grade-form.js" defer></script>
